@@ -237,9 +237,21 @@ namespace ChessPieces
             }
         }
 
+        static bool IsCellOccupied(ChessPiece[] board, int count, int x, int y)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (board[i] != null && board[i].IsAlive && board[i].X == x && board[i].Y == y)
+                    return true;
+            }
+            return false;
+        }
+
         static void Main(string[] args)
         {
             Console.WriteLine("=== Шахматные фигуры ===\n");
+
+            ChessPiece[] board = new ChessPiece[4];
 
             Console.WriteLine("--- Создание фигур ---\n");
 
@@ -248,38 +260,56 @@ namespace ChessPieces
             Console.Write("Введите позицию Y для пешки (1-8): ");
             int py = int.Parse(Console.ReadLine());
             string pc = ReadColor("Введите цвет пешки (w/b): ");
-            Pawn pawn = new Pawn(px, py, pc);
+            board[0] = new Pawn(px, py, pc);
             Console.WriteLine();
 
-            Console.Write("Введите позицию X для слона (1-8): ");
-            int bx = int.Parse(Console.ReadLine());
-            Console.Write("Введите позицию Y для слона (1-8): ");
-            int by = int.Parse(Console.ReadLine());
+            int bx, by;
+            while (true)
+            {
+                Console.Write("Введите позицию X для слона (1-8): ");
+                bx = int.Parse(Console.ReadLine());
+                Console.Write("Введите позицию Y для слона (1-8): ");
+                by = int.Parse(Console.ReadLine());
+                if (!IsCellOccupied(board, 1, bx, by))
+                    break;
+                Console.WriteLine("Ошибка! Эта клетка уже занята другой фигурой.");
+            }
             string bc = ReadColor("Введите цвет слона (w/b): ");
-            Bishop bishop = new Bishop(bx, by, bc);
+            board[1] = new Bishop(bx, by, bc);
             Console.WriteLine();
 
-            Console.Write("Введите позицию X для ладьи (1-8): ");
-            int rx = int.Parse(Console.ReadLine());
-            Console.Write("Введите позицию Y для ладьи (1-8): ");
-            int ry = int.Parse(Console.ReadLine());
+            int rx, ry;
+            while (true)
+            {
+                Console.Write("Введите позицию X для ладьи (1-8): ");
+                rx = int.Parse(Console.ReadLine());
+                Console.Write("Введите позицию Y для ладьи (1-8): ");
+                ry = int.Parse(Console.ReadLine());
+                if (!IsCellOccupied(board, 2, rx, ry))
+                    break;
+                Console.WriteLine("Ошибка! Эта клетка уже занята другой фигурой.");
+            }
             string rc = ReadColor("Введите цвет ладьи (w/b): ");
-            Rook rook = new Rook(rx, ry, rc);
+            board[2] = new Rook(rx, ry, rc);
             Console.WriteLine();
 
-            Console.Write("Введите позицию X для короля (1-8): ");
-            int kx = int.Parse(Console.ReadLine());
-            Console.Write("Введите позицию Y для короля (1-8): ");
-            int ky = int.Parse(Console.ReadLine());
+            int kx, ky;
+            while (true)
+            {
+                Console.Write("Введите позицию X для короля (1-8): ");
+                kx = int.Parse(Console.ReadLine());
+                Console.Write("Введите позицию Y для короля (1-8): ");
+                ky = int.Parse(Console.ReadLine());
+                if (!IsCellOccupied(board, 3, kx, ky))
+                    break;
+                Console.WriteLine("Ошибка! Эта клетка уже занята другой фигурой.");
+            }
             string kc = ReadColor("Введите цвет короля (w/b): ");
-            King king = new King(kx, ky, kc);
+            board[3] = new King(kx, ky, kc);
             Console.WriteLine();
 
-            ChessPiece[] board = new ChessPiece[4];
-            board[0] = pawn;
-            board[1] = bishop;
-            board[2] = rook;
-            board[3] = king;
+            Rook rook = (Rook)board[2];
+            King king = (King)board[3];
 
             Console.Clear();
             Console.WriteLine("=== Все фигуры на доске ===\n");
